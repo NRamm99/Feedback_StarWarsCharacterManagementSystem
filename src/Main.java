@@ -1,6 +1,9 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        Character[] characters = new Character[6];
+        List<Character> characters = new ArrayList<>();
 
         Character havre = new Character("Havre", 26);
         Character obi = new Jedi("Obi Juan Chernobyl", 67);
@@ -9,28 +12,26 @@ public class Main {
         Character rex = new CloneTrooper("Captain Rex", 32);
         Character boba = new BountyHunter("Boba Fett", 41);
 
-
-        characters[0] = havre;
-        characters[1] = obi;
-        characters[2] = darthMail;
-        characters[3] = r2d2;
-        characters[4] = rex;
-        characters[5] = boba;
-
+        characters.add(havre);
+        characters.add(obi);
+        characters.add(darthMail);
+        characters.add(r2d2);
+        characters.add(rex);
+        characters.add(boba);
 
         Tools.clearConsole();
         for (Character c : characters) {
             System.out.println();
             c.goLive();
             c.action();
-            if (c instanceof Jedi) {
-                ((Jedi) c).meditate();
+            if (c instanceof Jedi jedi) {
+                jedi.meditate();
             }
-            if (c instanceof ForceUser) {
-                ((ForceUser) c).useForce();
+            if (c instanceof ForceUser forceUser) {
+                forceUser.useForce();
             }
-            if (c instanceof BountyHunter) {
-                ((BountyHunter) c).hunt();
+            if (c instanceof BountyHunter bountyHunter) {
+                bountyHunter.hunt();
             }
 
         }
